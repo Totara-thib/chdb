@@ -18,6 +18,7 @@ on:
   push:
     branches:
       - main
+      - tmp-ci-run
     paths-ignore:
       - 'docs/**'
       - '.github/workflows/build_*_wheels*.yml'
@@ -50,9 +51,9 @@ jobs:
       matrix:
         arch:
           - name: linux-x86_64
-            runner: [self-hosted, linux, x64, ubuntu-latest]
+            runner: ubuntu-latest
           - name: linux-arm64
-            runner: [self-hosted, linux, arm64, ubuntu-latest]
+            runner: ubuntu-24.04-arm
 
     runs-on: ${{ matrix.arch.runner }}
 
