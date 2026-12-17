@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - main
+      - tmp-ci-run-1217
 
 permissions:
   contents: read
